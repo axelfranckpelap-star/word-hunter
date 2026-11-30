@@ -8,7 +8,7 @@ en proposant des mots complets. Les lettres sont colorées selon leur exactitude
 ## Installation
 
 ```bash
-git clone https://github.com/frankpelap/word-hunter.git
+git clone https://github.com/axelfranckpelap-star/word-hunter.git
 cd word-hunter
 python -m venv .venv
 # Windows : .venv\Scripts\Activate.ps1   |   macOS / Linux : source .venv/bin/activate
