@@ -1,0 +1,14 @@
+# Environnement virtuel: il se recree avec le requirements.txt
+venv/
+# Fichiers compilés Python
+_pycache_/
+*.pyc
+# Base de données locale
+database/*.db
+# Cache de pytest
+.pytest_cache/
+# fichiers propres à l'IDE
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
