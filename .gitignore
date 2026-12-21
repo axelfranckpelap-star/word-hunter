@@ -1,7 +1,7 @@
 # Environnement virtuel: il se recree avec le requirements.txt
-venv/
+.venv/
 # Fichiers compilés Python
-_pycache_/
+__pycache__/
 *.pyc
 # Base de données locale
 database/*.db
