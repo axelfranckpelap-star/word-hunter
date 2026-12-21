@@ -4,6 +4,7 @@ config.py - Constantes, thèmes et textes de WORD HUNTER.
 ce module ne dépend pas de pygame: il ne contient que des données.
 Pour changer une couleur, une taille ou une traduction, cèest ici et nulle part ailleurs."""
 
+from pathlib import Path
 #------------------------------------------------------------------
 #FENÊTRE
 #----------------------------------------------------------------------------------------
@@ -15,6 +16,23 @@ WINDOW_TITLE = "WORD HUNTER"
 DEFAULT_THEME="light"
 DEFAULT_LANGUAGE="fr"
 LANGUAGES=("fr","en")
+#------------------------------------------------------------------------------------------------------------
+# DONNÉES : emplacement des fichiers
+#--------------------------------------------------------------------------------------------------------
+# config.py est dans src/ : parent = src/, parent.parent = racine du projet.
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+
+# Mots à deviner (CSV que tu rédiges) et propositions acceptées (listes générées).
+WORD_FILES = {"fr": "words_fr.csv", "en": "words_en.csv"}
+ALLOWED_FILES = {"fr": "allowed_fr.txt", "en": "allowed_en.txt"}
+
+# ---------------------------------------------------------------------------
+# RÈGLES DES MOTS
+# ---------------------------------------------------------------------------
+MIN_WORD_LENGTH = 5
+MAX_WORD_LENGTH = 7
+DIFFICULTIES = ("easy", "medium", "hard")
 
 #-------------------------------------------------------------------------------
 # POLICES : taille en pixels pour chaque usage
