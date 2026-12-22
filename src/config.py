@@ -33,6 +33,17 @@ ALLOWED_FILES = {"fr": "allowed_fr.txt", "en": "allowed_en.txt"}
 MIN_WORD_LENGTH = 5
 MAX_WORD_LENGTH = 7
 DIFFICULTIES = ("easy", "medium", "hard")
+# Nombre d'essais selon la longueur du mot secret.
+ATTEMPTS_BY_LENGTH = {5: 7, 6: 6, 7: 5}
+
+# Opacité du voile affiché en fin de partie (0 = transparent, 255 = opaque).
+OVERLAY_ALPHA = 225
+
+# Clavier affiché à l'écran, rangée par rangée.
+KEYBOARD_LAYOUTS = {
+    "fr": ("AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"),
+    "en": ("QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"),
+}
 
 #-------------------------------------------------------------------------------
 # POLICES : taille en pixels pour chaque usage
@@ -43,6 +54,9 @@ FONT_SIZES={
     "button":34,
     "body":30,
     "small":22,
+    "title": 52,       # titres des écrans
+    "grid": 40,        # lettres de la grille de jeu
+    "key": 26,    
 }
 #------------------------------------------------------------------------------------------------
 # THÈMES : un role -> une couleur(R,V,B)
@@ -60,7 +74,8 @@ THEMES = {
         "accent": (60, 90, 170),
         "accent_hover": (45, 72, 145),
         "accent_text": (255, 255, 255),
-        "icon": (235, 165, 25),          # soleil
+        "icon": (235, 165, 25),     # soleil
+        "error": (190, 40, 40),          
     },
     "dark": {
         "background": (18, 18, 24),
@@ -75,13 +90,18 @@ THEMES = {
         "accent_hover": (110, 145, 235),
         "accent_text": (255, 255, 255),
         "icon": (215, 215, 235),         # lune
+        "error": (240, 95, 95),        # dans "dark"
     },
 }
 # Couleurs des lettres évaluées :identiques dans les deux thàmes
-LETTER_COLORS={
-    "correct":(46,160,67), # vert: bonne lettre bonne place
-    "present":(214,168,28), # jaune :bonne lettre, mauvaise place
-    "absent":(200,55,55), # rouge: lettre absente
+# Résultat d'une lettre après une proposition (aussi stocké tel quel en base : "GYRRG").
+CORRECT = "G"     # vert : bonne lettre, bonne place
+PRESENT = "Y"     # jaune : bonne lettre, mauvaise place
+ABSENT = "R"      # rouge : lettre absente
+LETTER_COLORS = {
+    CORRECT: (46, 160, 67),
+    PRESENT: (214, 168, 28),
+    ABSENT: (200, 55, 55),
 }
 LETTER_TEXT_COLOR=(255,255,255)
 #-----------------------------------------------------------------------------------
@@ -96,6 +116,28 @@ TEXTS={
         "quit": "Quitter",
         "shortcuts": "Ctrl+T : thème   ·   Ctrl+L : langue   ·   Échap : quitter",
         "coming_soon": "Bientôt disponible (étape {step})",
+        "choose_difficulty": "Choisis la difficulté",
+        "easy": "Facile",
+        "medium": "Moyen",
+        "hard": "Difficile",
+        "back": "Retour",
+        "menu": "Menu",
+        "play_again": "Rejouer",
+        "enter": "Entrée",
+        "delete": "Effacer",
+        "attempts_left": "Essais restants : {n}",
+        "level": "Niveau : {level}",
+        "letters": "{n} lettres",
+        "game_hint": "Tape un mot puis Entrée",
+        "won": "Bravo !",
+        "won_detail": "Mot trouvé en {n} essai(s)",
+        "lost": "Perdu…",
+        "lost_detail": "Le mot était {word}",
+        "guess_wrong_length": "Le mot doit faire {n} lettres",
+        "guess_invalid_chars": "Lettres uniquement",
+        "guess_unknown_word": "Mot inconnu du dictionnaire",
+        "no_word_available": "Aucun mot disponible pour ce niveau",
+        "dictionary_error": "Dictionnaire introuvable : {name}",
     },
     "en": {
         "tagline": "Find the word. Save the hangman.",
@@ -105,6 +147,28 @@ TEXTS={
         "quit": "Quit",
         "shortcuts": "Ctrl+T: theme   ·   Ctrl+L: language   ·   Esc: quit",
         "coming_soon": "Coming soon (step {step})",
+        "choose_difficulty": "Choose the difficulty",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "back": "Back",
+        "menu": "Menu",
+        "play_again": "Play again",
+        "enter": "Enter",
+        "delete": "Delete",
+        "attempts_left": "Attempts left: {n}",
+        "level": "Level: {level}",
+        "letters": "{n} letters",
+        "game_hint": "Type a word, then press Enter",
+        "won": "Well done!",
+        "won_detail": "Word found in {n} attempt(s)",
+        "lost": "Game over…",
+        "lost_detail": "The word was {word}",
+        "guess_wrong_length": "The word must have {n} letters",
+        "guess_invalid_chars": "Letters only",
+        "guess_unknown_word": "Not in the dictionary",
+        "no_word_available": "No word available for this level",
+        "dictionary_error": "Dictionary not found: {name}",
     },
 }
 
